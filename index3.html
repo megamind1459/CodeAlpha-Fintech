@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>OLOWU | Premium Neo-Fintech</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p:#1d4ed8; --pm:#2563eb; --pl:#3b82f6;
+  --sky:#0ea5e9; --cyn:#06b6d4; --dp:#1e3a8a;
+  --nv:#0f172a; --ink:#07101f; --el:#38bdf8;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0;}
+html,body{height:100%;overflow:hidden;background:#07101f;}
+body{
+  font-family:'DM Sans',sans-serif;
+  color:#fff;
+  display:flex;
+  justify-content:center;
+  align-items:stretch;
+}
+.app-root{
+  width:100%;
+  max-width:430px;
+  height:100vh;
+  position:relative;
+  overflow:hidden;
+  background:var(--ink);
+}
+/* Full viewport on mobile, phone frame on desktop */
+@media(min-width:500px){
+  body{align-items:center;background:#030810;}
+  .app-root{
+    height:calc(100vh - 24px);
+    max-height:900px;
+    border-radius:36px;
+    border:1px solid rgba(59,130,246,.15);
+    box-shadow:0 0 0 8px rgba(59,130,246,.04),0 40px 100px rgba(0,0,0,.6);
+    overflow:hidden;
+  }
+}
+h1,h2,h3,h4{font-family:'Syne',sans-serif;letter-spacing:-0.03em;}
+.mono{font-family:'DM Mono',monospace;}
+[x-cloak]{display:none!important;}
+
+/* ── Scrollable inner ── */
+.scroll-area{
+  overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.scroll-area::-webkit-scrollbar{display:none;}
+
+/* ── Glass ── */
+.glass{
+  background:linear-gradient(145deg,rgba(59,130,246,.07),rgba(14,165,233,.03));
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid rgba(59,130,246,.12);
+}
+.glass-dark{
+  background:rgba(7,16,31,.85);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border:1px solid rgba(59,130,246,.1);
+}
+
+/* ── Gradients ── */
+.bg-grad{background:linear-gradient(135deg,var(--p) 0%,var(--sky) 100%);}
+.text-grad{
+  background:linear-gradient(135deg,#fff 0%,#bae6fd 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.text-grad-blue{
+  background:linear-gradient(135deg,#bfdbfe 0%,#38bdf8 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* ── Orbs ── */
+.orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;}
+.o1{width:280px;height:280px;background:var(--p);top:-80px;left:-60px;opacity:.15;animation:d1 12s ease-in-out infinite;}
+.o2{width:240px;height:240px;background:var(--sky);bottom:-60px;right:-60px;opacity:.12;animation:d2 15s ease-in-out infinite;}
+@keyframes d1{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,15px)}}
+@keyframes d2{0%,100%{transform:translate(0,0)}50%{transform:translate(-15px,-20px)}}
+
+/* ── Animations ── */
+.pin{animation:pageIn .45s cubic-bezier(.16,1,.3,1) both;}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.fade-in{animation:fadeIn .35s ease both;}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ── Splash ── */
+.slogo{animation:logoIn .9s cubic-bezier(.34,1.56,.64,1) .3s both;}
+@keyframes logoIn{from{opacity:0;transform:scale(.6) rotate(-8deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.stitle{animation:titleIn .7s cubic-bezier(.16,1,.3,1) .85s both;}
+@keyframes titleIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.pbar{width:32px;height:3px;border-radius:2px;background:rgba(255,255,255,.2);animation:pb 1.4s ease-in-out infinite;}
+.pbar:nth-child(2){animation-delay:.18s}.pbar:nth-child(3){animation-delay:.36s}.pbar:nth-child(4){animation-delay:.54s}
+@keyframes pb{0%,100%{background:rgba(255,255,255,.2);transform:scaleY(1)}50%{background:rgba(255,255,255,.9);transform:scaleY(1.9)}}
+
+/* ── Inputs ── */
+.field{
+  background:rgba(30,58,138,.15);
+  border:1.5px solid rgba(59,130,246,.12);
+  padding:14px 18px;border-radius:16px;
+  transition:all .3s cubic-bezier(.16,1,.3,1);
+}
+.field:focus-within{
+  border-color:rgba(56,189,248,.5);
+  background:rgba(30,58,138,.3);
+  box-shadow:0 0 0 3px rgba(56,189,248,.07);
+}
+.field.err{border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.05);}
+.field label{font-size:9px;color:#4d7ab3;font-weight:700;letter-spacing:.18em;display:block;margin-bottom:4px;text-transform:uppercase;}
+.field input,.field select,.field textarea{
+  background:transparent;border:none;width:100%;color:#fff;outline:none;
+  font-size:15px;font-weight:500;font-family:'DM Sans',sans-serif;
+}
+.field input::placeholder,.field textarea::placeholder{color:rgba(148,163,184,.4);}
+.field select option{background:#0f172a;}
+.err-msg{font-size:11px;color:#f87171;font-weight:600;margin-top:4px;padding-left:4px;display:flex;align-items:center;gap:4px;}
+
+/* ── Buttons ── */
+.btn{
+  background:linear-gradient(135deg,var(--p) 0%,var(--sky) 100%);
+  border:none;color:#fff;font-weight:700;cursor:pointer;
+  transition:all .2s;position:relative;overflow:hidden;
+  font-family:'DM Sans',sans-serif;
+}
+.btn:active{transform:scale(.98);}
+.btn:disabled{opacity:.35;cursor:not-allowed;}
+.btn-ghost{
+  background:rgba(30,58,138,.15);
+  border:1.5px solid rgba(59,130,246,.18);
+  color:rgba(147,197,253,.8);font-weight:700;cursor:pointer;
+  transition:all .2s;font-family:'DM Sans',sans-serif;
+}
+.btn-ghost:active{transform:scale(.98);}
+
+/* ── Card holo ── */
+.card-holo{
+  background:linear-gradient(135deg,rgba(7,16,31,.95) 0%,rgba(30,58,138,.4) 60%,rgba(14,165,233,.15) 100%);
+  border:1px solid rgba(56,189,248,.18);
+  box-shadow:0 25px 50px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.05);
+}
+
+/* ── Transaction row ── */
+.tx-row{
+  background:rgba(15,23,42,.5);
+  border:1px solid rgba(59,130,246,.07);
+  transition:all .2s;
+}
+.tx-row:active{background:rgba(30,58,138,.2);}
+
+/* ── Keypad ── */
+.key{
+  background:rgba(15,23,42,.7);
+  border:1px solid rgba(59,130,246,.1);
+  border-radius:16px;height:58px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.25rem;font-weight:700;cursor:pointer;
+  transition:all .12s;font-family:'DM Mono',monospace;
+}
+.key:active{background:rgba(29,78,216,.35);transform:scale(.94);}
+
+/* ── Amount display ── */
+.amt-disp{
+  font-size:2.8rem;font-family:'DM Mono',monospace;font-weight:700;
+  color:#e0f2fe;text-align:center;text-shadow:0 0 30px rgba(56,189,248,.2);
+  min-height:64px;display:flex;align-items:center;justify-content:center;
+}
+.cursor-b::after{content:'|';animation:blink .8s step-start infinite;color:#38bdf8;opacity:.8;}
+@keyframes blink{0%,100%{opacity:.8}50%{opacity:0}}
+
+/* ── Pill tabs ── */
+.ptab{padding:8px 16px;border-radius:99px;font-size:11px;font-weight:700;cursor:pointer;transition:all .25s;letter-spacing:.05em;}
+.ptab-on{background:linear-gradient(135deg,var(--p),var(--sky));color:#fff;box-shadow:0 0 15px rgba(14,165,233,.3);}
+.ptab-off{color:rgba(147,197,253,.4);}
+
+/* ── Bill category ── */
+.bcat{
+  background:rgba(15,23,42,.5);border:1.5px solid rgba(59,130,246,.1);
+  border-radius:18px;padding:14px 10px;
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  cursor:pointer;transition:all .2s;
+}
+.bcat:active,.bcat.sel{background:rgba(29,78,216,.25);border-color:rgba(56,189,248,.45);box-shadow:0 0 20px rgba(14,165,233,.15);}
+.bcat span:first-child{font-size:1.5rem;}
+.bcat span:last-child{font-size:9px;font-weight:700;letter-spacing:.1em;color:rgba(147,197,253,.5);text-transform:uppercase;text-align:center;}
+
+/* ── Contact avatar ── */
+.cont{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;flex-shrink:0;}
+.cont-av{
+  width:50px;height:50px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;font-weight:800;font-family:'Syne',sans-serif;
+  border:2px solid rgba(56,189,248,.2);transition:all .2s;
+}
+.cont:active .cont-av{transform:scale(.93);}
+.cont.sel .cont-av{border-color:rgba(56,189,248,.6);box-shadow:0 0 12px rgba(56,189,248,.3);}
+.cont-name{font-size:9px;font-weight:700;letter-spacing:.04em;color:rgba(147,197,253,.5);text-transform:uppercase;}
+
+/* ── Toggle ── */
+.tog-on{background:linear-gradient(90deg,#1d4ed8,#0ea5e9)!important;border-color:rgba(56,189,248,.4)!important;}
+.tog-off{background:rgba(30,58,138,.2)!important;border-color:rgba(59,130,246,.1)!important;}
+
+/* ── Nav dot ── */
+.ndot{width:4px;height:4px;border-radius:50%;background:var(--el);box-shadow:0 0 6px var(--el);margin:2px auto 0;}
+
+/* ── Toast ── */
+.toast-wrap{
+  position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:9999;
+  pointer-events:none;width:90%;max-width:360px;
+}
+.toast-inner{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(7,16,31,.97);
+  border-radius:14px;padding:13px 18px;
+  font-size:13px;font-weight:600;
+  box-shadow:0 10px 40px rgba(0,0,0,.5);
+  animation:toastIn .4s cubic-bezier(.16,1,.3,1) forwards;
+}
+.toast-inner.success{border:1px solid rgba(52,211,153,.3);color:#34d399;}
+.toast-inner.error{border:1px solid rgba(239,68,68,.3);color:#f87171;}
+.toast-inner.info{border:1px solid rgba(56,189,248,.3);color:#38bdf8;}
+@keyframes toastIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+
+/* ── Shim ── */
+.shim{position:relative;overflow:hidden;}
+.shim::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.04),transparent);animation:shim 3s ease-in-out infinite;}
+@keyframes shim{0%{left:-100%}100%{left:220%}}
+
+/* ── Step dots ── */
+.sdot{width:8px;height:8px;border-radius:50%;transition:all .3s;}
+.sdot.act{background:var(--el);box-shadow:0 0 8px var(--el);}
+.sdot.done{background:rgba(52,211,153,.8);}
+.sdot.idle{background:rgba(59,130,246,.2);}
+
+/* ── QR ── */
+.qr-box{width:170px;height:170px;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+
+/* ── Topup method ── */
+.tm{
+  background:rgba(15,23,42,.5);border:1.5px solid rgba(59,130,246,.1);
+  border-radius:18px;padding:14px 16px;
+  display:flex;align-items:center;gap:14px;
+  cursor:pointer;transition:all .2s;
+}
+.tm.sel{background:rgba(29,78,216,.22);border-color:rgba(56,189,248,.45);}
+.tm:active{transform:scale(.99);}
+
+/* ── History ── */
+.hist-filter{padding:6px 14px;border-radius:99px;font-size:10px;font-weight:700;cursor:pointer;transition:all .2s;letter-spacing:.05em;}
+.hist-filter.on{background:rgba(29,78,216,.4);color:#38bdf8;border:1px solid rgba(56,189,248,.3);}
+.hist-filter.off{color:rgba(147,197,253,.4);border:1px solid transparent;}
+
+/* ── No scroll on body when app mounts ── */
+body.mounted{overflow:hidden;}
+</style>
+</head>
+
+<body x-data="app" class="mounted">
+<div class="app-root">
+
+  <!-- ═══ TOAST ═══ -->
+  <div class="toast-wrap" x-show="toast.show" x-cloak>
+    <div class="toast-inner" :class="toast.type">
+      <span x-text="toast.icon"></span>
+      <span x-text="toast.msg"></span>
+    </div>
+  </div>
+
+  <!-- ═══ SPLASH ═══ -->
+  <div x-show="page==='splash'"
+       class="absolute inset-0 flex flex-col items-center justify-center overflow-hidden z-50"
+       style="background:linear-gradient(160deg,#070f1c 0%,#0d1e47 55%,#0a1e4a 100%);">
+    <div class="orb o1"></div><div class="orb o2"></div>
+    <div class="slogo w-24 h-24 bg-grad rounded-[28px] flex items-center justify-center mb-8 shadow-2xl shim"
+         style="box-shadow:0 0 60px rgba(14,165,233,.4),0 20px 40px rgba(0,0,0,.4);">
+      <span style="font-family:'Syne',sans-serif;font-size:2.8rem;font-weight:800;">O</span>
+    </div>
+    <h1 class="stitle text-white text-[2.2rem] font-black" style="letter-spacing:.18em;">OLOWU</h1>
+    <p class="text-blue-300/40 text-[10px] tracking-[.35em] mt-2 font-medium">EXECUTIVE WEALTH SYSTEM</p>
+    <div class="flex gap-2 mt-14"><div class="pbar"></div><div class="pbar"></div><div class="pbar"></div><div class="pbar"></div></div>
+  </div>
+
+  <!-- ═══ WELCOME ═══ -->
+  <div x-show="page==='welcome'" x-cloak
+       class="absolute inset-0 scroll-area flex flex-col justify-between p-7 pin"
+       style="background:linear-gradient(180deg,#07101f 0%,#071029 100%);">
+    <div class="orb o1" style="opacity:.1;"></div><div class="orb o2" style="opacity:.08;"></div>
+    <div class="mt-12 flex justify-center relative z-10">
+      <div class="w-12 h-12 glass rounded-2xl flex items-center justify-center">
+        <span style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;background:linear-gradient(135deg,#60a5fa,#38bdf8);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;">O</span>
+      </div>
+    </div>
+    <div class="my-auto text-center relative z-10 px-2 py-8">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 glass rounded-full text-[9px] font-bold text-blue-300 tracking-widest mb-6">
+        <div class="w-1.5 h-1.5 rounded-full bg-emerald-400" style="box-shadow:0 0 5px #34d399;"></div>
+        NEXT-GEN WEALTH INFRASTRUCTURE
+      </div>
+      <h1 class="text-[2rem] sm:text-4xl font-black mb-4 text-grad leading-tight">Shaping the Future<br>of Digital Wealth</h1>
+      <p class="text-blue-200/40 text-sm leading-relaxed max-w-xs mx-auto">Seamless, borderless asset management engineered for the global executive. Precision at every layer.</p>
+    </div>
+    <div class="space-y-3 mb-6 relative z-10">
+      <button @click="page='signup'" class="btn w-full py-4 rounded-2xl text-sm shadow-xl" style="font-size:15px;">Initialize Portfolio →</button>
+      <button @click="page='login'" class="btn-ghost w-full py-4 rounded-2xl text-sm" style="font-size:15px;">Access Existing Account</button>
+    </div>
+  </div>
+
+  <!-- ═══ LOGIN ═══ -->
+  <div x-show="page==='login'" x-cloak
+       class="absolute inset-0 scroll-area pin"
+       style="background:linear-gradient(180deg,#07101f 0%,#071029 100%);">
+    <div class="orb o1" style="opacity:.1;"></div>
+    <div class="p-7 min-h-full flex flex-col">
+      <div class="mt-10">
+        <button @click="page='welcome'" class="w-9 h-9 glass rounded-full flex items-center justify-center text-blue-300 mb-6 text-sm active:scale-95 relative z-10">←</button>
+        <div class="inline-block px-3 py-1 glass rounded-full text-[9px] font-bold text-blue-300/70 tracking-widest mb-4 relative z-10">SECURE AUTH</div>
+        <h2 class="text-[1.9rem] font-black mb-1.5 text-grad relative z-10">Welcome Back</h2>
+        <p class="text-blue-200/40 text-sm relative z-10 mb-6">Access your executive command centre.</p>
+      </div>
+      <div class="space-y-4 relative z-10 flex-1">
+        <!-- Email -->
+        <div>
+          <div class="field" :class="loginErrs.email?'err':''">
+            <label>Email Address</label>
+            <input type="email" x-model="loginData.email" @input="loginErrs.email=''" placeholder="yinka@olowu.com">
+          </div>
+          <p class="err-msg" x-show="loginErrs.email" x-text="'⚠ '+loginErrs.email"></p>
+        </div>
+        <!-- Password -->
+        <div>
+          <div class="field" :class="loginErrs.pass?'err':''">
+            <label>Password</label>
+            <input :type="showPass?'text':'password'" x-model="loginData.pass" @input="loginErrs.pass=''" placeholder="••••••••••••">
+          </div>
+          <p class="err-msg" x-show="loginErrs.pass" x-text="'⚠ '+loginErrs.pass"></p>
+        </div>
+        <div class="flex justify-between items-center px-1">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" x-model="showPass" style="accent-color:#3b82f6;" class="w-3.5 h-3.5">
+            <span class="text-xs text-blue-200/40">Show password</span>
+          </label>
+          <span class="text-xs text-blue-400 font-semibold cursor-pointer" @click="showToast('Password reset link sent!','info','📧')">Forgot Password?</span>
+        </div>
+        <button @click="doLogin()" class="btn w-full py-4 rounded-2xl mt-2" style="font-size:15px;">Verify & Enter →</button>
+      </div>
+      <div class="text-center py-6 relative z-10">
+        <p class="text-blue-200/30 text-sm">No account? <span @click="page='signup'" class="text-blue-400 font-bold cursor-pointer">Register</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SIGNUP ═══ -->
+  <div x-show="page==='signup'" x-cloak
+       class="absolute inset-0 scroll-area pin"
+       style="background:linear-gradient(180deg,#07101f 0%,#071029 100%);">
+    <div class="orb o1" style="opacity:.1;"></div>
+    <div class="p-7 min-h-full flex flex-col">
+      <div class="mt-10">
+        <button @click="page='welcome'" class="w-9 h-9 glass rounded-full flex items-center justify-center text-blue-300 mb-6 text-sm active:scale-95 relative z-10">←</button>
+        <div class="inline-block px-3 py-1 glass rounded-full text-[9px] font-bold text-blue-300/70 tracking-widest mb-4 relative z-10">NEW ACCOUNT</div>
+        <h2 class="text-[1.9rem] font-black mb-1.5 text-grad relative z-10">Create Portfolio</h2>
+        <p class="text-blue-200/40 text-sm relative z-10 mb-6">Join the elite class of global asset architects.</p>
+      </div>
+      <div class="space-y-4 relative z-10 flex-1">
+        <div>
+          <div class="field" :class="signupErrs.name?'err':''">
+            <label>Full Legal Name</label>
+            <input type="text" x-model="signupData.name" @input="signupErrs.name=''" placeholder="Olowu Adeyinka">
+          </div>
+          <p class="err-msg" x-show="signupErrs.name" x-text="'⚠ '+signupErrs.name"></p>
+        </div>
+        <div>
+          <div class="field" :class="signupErrs.email?'err':''">
+            <label>Email Address</label>
+            <input type="email" x-model="signupData.email" @input="signupErrs.email=''" placeholder="yinka@olowu.com">
+          </div>
+          <p class="err-msg" x-show="signupErrs.email" x-text="'⚠ '+signupErrs.email"></p>
+        </div>
+        <div>
+          <div class="field" :class="signupErrs.pass?'err':''">
+            <label>Password (min. 8 characters)</label>
+            <input :type="showPass?'text':'password'" x-model="signupData.pass" @input="signupErrs.pass=''" placeholder="••••••••••••">
+          </div>
+          <p class="err-msg" x-show="signupErrs.pass" x-text="'⚠ '+signupErrs.pass"></p>
+        </div>
+        <div>
+          <div class="field" :class="signupErrs.confirm?'err':''">
+            <label>Confirm Password</label>
+            <input :type="showPass?'text':'password'" x-model="signupData.confirm" @input="signupErrs.confirm=''" placeholder="••••••••••••">
+          </div>
+          <p class="err-msg" x-show="signupErrs.confirm" x-text="'⚠ '+signupErrs.confirm"></p>
+        </div>
+        <div class="flex items-start gap-3 px-1 py-2">
+          <input type="checkbox" id="terms" x-model="signupData.terms" style="accent-color:#3b82f6;" class="mt-1 w-4 h-4 flex-shrink-0">
+          <label for="terms" class="text-xs text-blue-200/30 leading-relaxed">I agree to the premium asset class terms, executive account routing conditions, and compliance protocols.</label>
+        </div>
+        <p class="err-msg" x-show="signupErrs.terms" x-text="'⚠ '+signupErrs.terms"></p>
+        <button @click="doSignup()" class="btn w-full py-4 rounded-2xl" style="font-size:15px;">Agree & Initialize →</button>
+      </div>
+      <div class="text-center py-6 relative z-10">
+        <p class="text-blue-200/30 text-sm">Already verified? <span @click="page='login'" class="text-blue-400 font-bold cursor-pointer">Sign In</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ APP SHELL ═══ -->
+  <div x-show="isApp()" x-cloak class="absolute inset-0 flex flex-col">
+
+    <!-- Header -->
+    <header class="flex-shrink-0 px-5 py-3.5 flex justify-between items-center z-40 border-b border-blue-900/30"
+            style="background:rgba(7,16,31,.92);backdrop-filter:blur(20px);">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full overflow-hidden border border-blue-500/30" style="box-shadow:0 0 0 2px rgba(56,189,248,.1);">
+          <img src="https://i.pravatar.cc/100?img=33" alt="Profile" class="w-full h-full object-cover">
+        </div>
+        <div>
+          <p class="text-[9px] text-blue-400/50 uppercase font-bold tracking-widest">Premium Account</p>
+          <p class="font-bold text-sm text-white/90" style="font-family:'Syne',sans-serif;" x-text="userName||'Olowu Adeyinka'"></p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5 glass px-3 py-1.5 rounded-full border-blue-500/15">
+          <div class="w-1.5 h-1.5 rounded-full bg-emerald-400" style="box-shadow:0 0 5px #34d399;"></div>
+          <span class="text-[9px] font-bold text-blue-200/60 mono" x-text="'$'+balance.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})"></span>
+        </div>
+        <button class="w-10 h-10 glass rounded-full flex items-center justify-center relative active:scale-95">
+          <span class="text-base">🔔</span>
+          <div class="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full" style="background:#38bdf8;box-shadow:0 0 6px #38bdf8;"></div>
+        </button>
+      </div>
+    </header>
+
+    <!-- Page area -->
+    <div class="flex-1 overflow-hidden relative">
+
+      <!-- ── DASHBOARD ── -->
+      <div x-show="page==='dashboard'" class="absolute inset-0 scroll-area pin pb-24 px-5 pt-4">
+        <!-- Balance card -->
+        <div class="card-holo shim relative p-6 rounded-[26px] overflow-hidden mb-6">
+          <div class="absolute -top-14 -right-14 w-44 h-44 rounded-full opacity-25" style="background:radial-gradient(#38bdf8,transparent);pointer-events:none;"></div>
+          <div class="absolute -bottom-16 -left-10 w-44 h-44 rounded-full opacity-10" style="background:radial-gradient(#1d4ed8,transparent);pointer-events:none;"></div>
+          <div class="relative z-10">
+            <div class="flex justify-between items-start mb-1">
+              <p class="text-[9px] text-blue-300/50 font-bold tracking-widest uppercase">Portfolio Balance</p>
+              <div class="px-2.5 py-0.5 glass rounded-full text-[8px] font-bold text-blue-300 border-blue-500/20">● LIVE</div>
+            </div>
+            <h3 class="text-[2.2rem] font-black mt-1 tracking-tight mono" style="color:#e0f2fe;" x-text="'$'+balance.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})"></h3>
+            <div class="flex items-center gap-2 mt-1">
+              <span class="text-xs font-medium" style="color:#38bdf8;">↑ +4.12%</span>
+              <span class="text-[10px] text-blue-300/30">vs last month</span>
+            </div>
+            <div class="mt-5 grid grid-cols-2 gap-4 border-t pt-4" style="border-color:rgba(56,189,248,.1);">
+              <div><p class="text-[8px] text-blue-300/40 uppercase font-bold tracking-widest">Income</p><p class="font-bold text-base mono mt-1" style="color:#34d399;">+$90,530</p></div>
+              <div class="text-right"><p class="text-[8px] text-blue-300/40 uppercase font-bold tracking-widest">Expenses</p><p class="font-bold text-base mono mt-1" style="color:#f87171;">−$15,256</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick actions -->
+        <div class="grid grid-cols-4 gap-3 mb-7">
+          <template x-for="a in quickActions" :key="a.label">
+            <div class="flex flex-col items-center gap-2 cursor-pointer group" @click="page=a.pg">
+              <div class="w-14 h-14 glass rounded-[20px] flex items-center justify-center transition-all active:scale-90 border-blue-500/10 group-hover:border-blue-400/25 relative overflow-hidden">
+                <svg class="w-5 h-5" :style="`color:${a.color}`" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" :d="a.icon"></path>
+                </svg>
+              </div>
+              <span class="text-[8px] font-bold tracking-widest uppercase" style="color:rgba(147,197,253,.5);" x-text="a.label"></span>
+            </div>
+          </template>
+        </div>
+
+        <!-- Active card strip -->
+        <div class="flex justify-between items-center mb-3">
+          <div>
+            <h4 class="font-black text-[15px] text-white/90" style="font-family:'Syne',sans-serif;">Active Credentials</h4>
+            <p class="text-[10px] text-blue-400/40 mt-0.5">Premium proxy instruments</p>
+          </div>
+          <button @click="page='cards'" class="w-8 h-8 glass rounded-full flex items-center justify-center text-blue-400 font-bold border-blue-500/20 active:scale-95 text-lg leading-none">+</button>
+        </div>
+        <div class="flex gap-4 mb-6" style="overflow-x:auto;-ms-overflow-style:none;scrollbar-width:none;padding-bottom:4px;">
+          <div class="card-holo min-w-[280px] h-[158px] relative p-5 flex flex-col justify-between shim" style="border-radius:20px;flex-shrink:0;">
+            <div class="absolute inset-0 rounded-[20px] overflow-hidden pointer-events-none">
+              <div class="absolute -top-10 -right-10 w-28 h-28 rounded-full opacity-30" style="background:radial-gradient(#38bdf8,transparent);"></div>
+            </div>
+            <div class="relative z-10 flex justify-between items-start">
+              <div><span class="text-[7px] font-bold tracking-[3px] text-blue-300/40 block">PLATINUM TIER</span><p class="text-[10px] font-black text-white/80 tracking-wider mt-0.5">OLOWU DEFI PROXY</p></div>
+              <div class="flex -space-x-1.5"><div class="w-5 h-5 rounded-full border border-blue-300/20" style="background:rgba(56,189,248,.4);"></div><div class="w-5 h-5 rounded-full border border-blue-300/20" style="background:rgba(29,78,216,.6);"></div></div>
+            </div>
+            <p class="relative z-10 text-base tracking-[4px] font-bold mono text-white/90">4215 •••• •••• 8802</p>
+            <div class="relative z-10 flex justify-between items-center">
+              <span class="text-xs font-bold text-white/70">Adeyinka Olowu</span>
+              <div class="px-2.5 py-1 glass rounded-full text-[8px] font-black border-blue-400/20" style="color:#38bdf8;">◉ ACTIVE</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Savings goal -->
+        <div class="glass p-5 rounded-2xl border-blue-500/10 mb-6">
+          <div class="flex justify-between items-center mb-3">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl flex items-center justify-center text-base" style="background:rgba(29,78,216,.3);">🏡</div>
+              <div><p class="text-sm font-bold text-white/90">Real Estate Fund</p><p class="text-[10px] text-blue-300/40">Target: $100,000</p></div>
+            </div>
+            <span class="text-sm font-black mono" style="color:#38bdf8;">42%</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full overflow-hidden" style="background:rgba(29,78,216,.2);">
+            <div class="h-full rounded-full bg-grad" style="width:42%;box-shadow:0 0 10px rgba(56,189,248,.4);"></div>
+          </div>
+        </div>
+
+        <!-- Recent transactions -->
+        <div class="flex justify-between items-center mb-4">
+          <h4 class="font-black text-[15px] text-white/90" style="font-family:'Syne',sans-serif;">Recent Transactions</h4>
+          <button @click="page='history'" class="text-blue-400 text-xs font-bold">View All</button>
+        </div>
+        <div class="space-y-2.5">
+          <template x-for="t in history.slice(0,4)" :key="t.id">
+            <div class="tx-row p-4 rounded-2xl flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center text-base border border-blue-900/50 flex-shrink-0" :style="`background:${t.bg}`"><span x-text="t.emoji"></span></div>
+                <div>
+                  <p class="font-bold text-sm text-white/90" x-text="t.label"></p>
+                  <p class="text-[10px] text-blue-300/30 mt-0.5" x-text="t.time"></p>
+                </div>
+              </div>
+              <p class="font-bold text-sm mono flex-shrink-0 ml-2" :style="`color:${t.pos?'#34d399':'#f87171'}`" x-text="t.amount"></p>
+            </div>
+          </template>
+        </div>
+      </div>
+
+      <!-- ── SEND ── -->
+      <div x-show="page==='send'" class="absolute inset-0 scroll-area pin pb-24 px-5 pt-5">
+        <button @click="page='dashboard';sendStep=0;sAmt='';sendTo='';sendNote=''" class="w-9 h-9 glass rounded-full flex items-center justify-center text-blue-300 mb-5 text-sm active:scale-95">←</button>
+        <div class="inline-block px-3 py-1 glass rounded-full text-[9px] font-bold text-blue-300/60 tracking-widest mb-3">TRANSFER</div>
+        <h2 class="text-[1.8rem] font-black text-grad mb-1">Send Money</h2>
+        <p class="text-blue-200/40 text-sm mb-5">Secure peer-to-peer settlement</p>
+
+        <!-- Step indicator -->
+        <div class="flex items-center gap-1.5 mb-6">
+          <template x-for="(s,i) in ['Amount','Recipient','Confirm']" :key="s">
+            <div class="flex items-center gap-1.5">
+              <div class="flex flex-col items-center">
+                <div class="sdot" :class="sendStep>i?'done':(sendStep===i?'act':'idle')"></div>
+                <span class="text-[8px] text-blue-300/40 mt-1 font-bold tracking-wide" x-text="s"></span>
+              </div>
+              <div x-show="i<2" class="w-8 h-px" style="background:rgba(59,130,246,.15);margin-bottom:14px;"></div>
+            </div>
+          </template>
+        </div>
+
+        <!-- Step 0: Amount -->
+        <div x-show="sendStep===0">
+          <div class="glass rounded-3xl p-6 mb-5 border-blue-500/10">
+            <p class="text-[9px] text-blue-300/40 font-bold tracking-widest text-center mb-2">ENTER AMOUNT (USD)</p>
+            <div class="amt-disp" :class="sAmt?'':'cursor-b'">
+              <span x-text="sAmt?'$'+sAmt:'$0'"></span>
+            </div>
+            <div class="flex justify-center gap-1.5 mt-2 mb-4">
+              <span class="text-[9px] text-blue-300/30 font-bold">Available:</span>
+              <span class="text-[9px] text-blue-300/60 font-bold mono" x-text="'$'+balance.toLocaleString()"></span>
+            </div>
+            <div class="flex gap-2 justify-center">
+              <template x-for="q in ['50','100','500','1000']" :key="q">
+                <button @click="sAmt=q" class="px-3 py-1.5 glass rounded-xl text-[10px] font-bold text-blue-300 border-blue-500/15 active:scale-95 transition-all" :class="sAmt===q?'border-blue-400/50 text-sky-300':''" x-text="'$'+q"></button>
+              </template>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2.5 mb-5">
+            <template x-for="k in ['1','2','3','4','5','6','7','8','9','.','0','⌫']" :key="k">
+              <div class="key" @click="tapKey(k,'sAmt')"><span x-text="k"></span></div>
+            </template>
+          </div>
+          <button @click="sendStep=1" :disabled="!sAmt||sAmt==='0'||parseFloat(sAmt)>balance" class="btn w-full py-4 rounded-2xl" style="font-size:15px;">
+            <span x-text="parseFloat(sAmt)>balance?'Insufficient Balance':'Continue →'"></span>
+          </button>
+        </div>
+
+        <!-- Step 1: Recipient -->
+        <div x-show="sendStep===1">
+          <div class="mb-5">
+            <div class="field" :class="sendErr?'err':''">
+              <label>Recipient Username or Account</label>
+              <input type="text" x-model="sendTo" @input="sendErr=''" placeholder="@username or account number">
+            </div>
+            <p class="err-msg" x-show="sendErr" x-text="'⚠ '+sendErr"></p>
+          </div>
+          <p class="text-[9px] text-blue-300/40 font-bold tracking-widest mb-3 px-1">RECENT CONTACTS</p>
+          <div class="flex gap-4 mb-5" style="overflow-x:auto;-ms-overflow-style:none;scrollbar-width:none;padding-bottom:4px;">
+            <template x-for="c in contacts" :key="c.name">
+              <div class="cont" :class="sendTo===c.handle?'sel':''" @click="sendTo=c.handle;sendErr=''">
+                <div class="cont-av" :style="`background:${c.bg};`"><span x-text="c.init"></span></div>
+                <span class="cont-name" x-text="c.name"></span>
+              </div>
+            </template>
+          </div>
+          <div class="field mb-5"><label>Note (optional)</label><input type="text" x-model="sendNote" placeholder="e.g. Rent payment, Invoice #42"></div>
+          <div class="flex gap-3">
+            <button @click="sendStep=0" class="btn-ghost flex-1 py-4 rounded-2xl text-sm">← Back</button>
+            <button @click="validateSendRecipient()" class="btn flex-1 py-4 rounded-2xl text-sm">Review →</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Confirm -->
+        <div x-show="sendStep===2">
+          <div class="glass p-6 rounded-3xl mb-5 border-blue-500/10 space-y-3">
+            <p class="text-[9px] text-blue-300/40 font-bold tracking-widest text-center pb-2">TRANSACTION SUMMARY</p>
+            <div class="flex justify-between items-center py-2.5 border-b" style="border-color:rgba(59,130,246,.1);">
+              <span class="text-sm text-blue-300/50">Sending</span>
+              <span class="text-2xl font-black mono" style="color:#38bdf8;" x-text="'$'+sAmt"></span>
+            </div>
+            <div class="flex justify-between items-center py-2 border-b" style="border-color:rgba(59,130,246,.1);">
+              <span class="text-sm text-blue-300/50">To</span>
+              <span class="text-sm font-bold text-white/90" x-text="sendTo"></span>
+            </div>
+            <div class="flex justify-between items-center py-2 border-b" style="border-color:rgba(59,130,246,.1);">
+              <span class="text-sm text-blue-300/50">Note</span>
+              <span class="text-sm font-medium text-white/60" x-text="sendNote||'—'"></span>
+            </div>
+            <div class="flex justify-between items-center py-2">
+              <span class="text-sm text-blue-300/50">Network Fee</span>
+              <span class="text-sm font-bold" style="color:#34d399;">FREE</span>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <button @click="sendStep=1" class="btn-ghost flex-1 py-4 rounded-2xl text-sm">← Back</button>
+            <button @click="confirmSend()" class="btn flex-1 py-4 rounded-2xl text-sm">Confirm Send ✓</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── RECEIVE ── -->
+      <div x-show="page==='receive'" class="absolute inset-0 scroll-area pin pb-24 px-5 pt-5">
+        <button @click="page='dashboard'" class="w-9 h-9 glass rounded-full flex items-center justify-center text-blue-300 mb-5 text-sm active:scale-95">←</button>
+        <div class="inline-block px-3 py-1 glass rounded-full text-[9px] font-bold text-blue-300/60 tracking-widest mb-3">INCOMING FUNDS</div>
+        <h2 class="text-[1.8rem] font-black text-grad mb-1">Receive Money</h2>
+        <p class="text-blue-200/40 text-sm mb-5">Share your address to receive funds instantly</p>
+
+        <!-- Tabs -->
+        <div class="flex gap-1.5 glass p-1 rounded-2xl mb-5 border-blue-500/10">
+          <button @click="recvTab='qr'" class="ptab flex-1 text-center" :class="recvTab==='qr'?'ptab-on':'ptab-off'">QR Code</button>
+          <button @click="recvTab='account'" class="ptab flex-1 text-center" :class="recvTab==='account'?'ptab-on':'ptab-off'">Account</button>
+          <button @click="recvTab='request'" class="ptab flex-1 text-center" :class="recvTab==='request'?'ptab-on':'ptab-off'">Request</button>
+        </div>
+
+        <!-- QR tab -->
+        <div x-show="recvTab==='qr'" class="fade-in">
+          <div class="glass border-blue-500/10 rounded-3xl p-6 flex flex-col items-center gap-4 mb-5">
+            <p class="text-[9px] text-blue-300/40 font-bold tracking-widest">SCAN TO PAY</p>
+            <div class="qr-box">
+              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="160" height="160">
+                <rect width="100" height="100" fill="white"/>
+                <rect x="5" y="5" width="30" height="30" rx="3" fill="#1d4ed8"/><rect x="10" y="10" width="20" height="20" rx="2" fill="white"/><rect x="14" y="14" width="12" height="12" rx="1" fill="#1d4ed8"/>
+                <rect x="65" y="5" width="30" height="30" rx="3" fill="#1d4ed8"/><rect x="70" y="10" width="20" height="20" rx="2" fill="white"/><rect x="74" y="14" width="12" height="12" rx="1" fill="#1d4ed8"/>
+                <rect x="5" y="65" width="30" height="30" rx="3" fill="#1d4ed8"/><rect x="10" y="70" width="20" height="20" rx="2" fill="white"/><rect x="14" y="74" width="12" height="12" rx="1" fill="#1d4ed8"/>
+                <g fill="#1d4ed8">
+                  <rect x="40" y="5" width="5" height="5"/><rect x="48" y="5" width="5" height="5"/><rect x="56" y="5" width="5" height="5"/>
+                  <rect x="40" y="12" width="5" height="5"/><rect x="56" y="12" width="5" height="5"/>
+                  <rect x="44" y="18" width="5" height="5"/><rect x="52" y="18" width="5" height="5"/>
+                  <rect x="40" y="25" width="5" height="5"/><rect x="48" y="25" width="5" height="5"/>
+                  <rect x="5" y="40" width="5" height="5"/><rect x="14" y="40" width="5" height="5"/><rect x="22" y="40" width="5" height="5"/>
+                  <rect x="5" y="48" width="5" height="5"/><rect x="18" y="48" width="5" height="5"/><rect x="28" y="48" width="5" height="5"/>
+                  <rect x="5" y="56" width="5" height="5"/><rect x="14" y="56" width="5" height="5"/><rect x="24" y="56" width="5" height="5"/>
+                  <rect x="40" y="40" width="5" height="5"/><rect x="50" y="40" width="5" height="5"/><rect x="60" y="40" width="5" height="5"/>
+                  <rect x="44" y="46" width="5" height="5"/><rect x="58" y="46" width="5" height="5"/>
+                  <rect x="40" y="52" width="5" height="5"/><rect x="52" y="52" width="5" height="5"/>
+                  <rect x="46" y="58" width="5" height="5"/><rect x="60" y="58" width="5" height="5"/>
+                  <rect x="40" y="65" width="5" height="5"/><rect x="50" y="65" width="5" height="5"/><rect x="60" y="65" width="5" height="5"/>
+                  <rect x="44" y="72" width="5" height="5"/><rect x="56" y="72" width="5" height="5"/>
+                  <rect x="40" y="78" width="5" height="5"/><rect x="50" y="78" width="5" height="5"/>
+                  <rect x="44" y="84" width="5" height="5"/><rect x="54" y="84" width="5" height="5"/><rect x="62" y="84" width="5" height="5"/>
+                  <rect x="70" y="40" width="5" height="5"/><rect x="82" y="40" width="5" height="5"/><rect x="90" y="40" width="5" height="5"/>
+                  <rect x="72" y="48" width="5" height="5"/><rect x="86" y="48" width="5" height="5"/>
+                  <rect x="70" y="55" width="5" height="5"/><rect x="80" y="55" width="5" height="5"/><rect x="90" y="55" width="5" height="5"/>
+                  <rect x="74" y="62" width="5" height="5"/>
+                  <rect x="70" y="70" width="5" height="5"/><rect x="82" y="70" width="5" height="5"/>
+                  <rect x="76" y="78" width="5" height="5"/><rect x="88" y="78" width="5" height="5"/>
+                  <rect x="70" y="84" width="5" height="5"/><rect x="80" y="84" width="5" height="5"/><rect x="90" y="84" width="5" height="5"/>
+                </g>
+                <rect x="43" y="43" width="14" height="14" rx="2" fill="#1d4ed8"/>
+                <text x="50" y="53" text-anchor="middle" fill="white" font-size="8" font-weight="bold" font-family="Arial">O</text>
+              </svg>
+            </div>
+            <div class="text-center">
+              <p class="text-sm font-black text-white/90" x-text="userName||'Olowu Adeyinka'"></p>
+              <p class="text-[10px] text-blue-300/40 mono">OLW-9902A</p>
+            </div>
+          </div>
+          <button @click="showToast('QR Code copied!','success','📋')" class="btn w-full py-4 rounded-2xl" style="font-size:15px;">Share QR Code</button>
+        </div>
+
+        <!-- Account tab -->
+        <div x-show="recvTab==='account'" class="fade-in space-y-4">
+          <div class="glass p-5 rounded-2xl border-blue-500/10 space-y-4">
+            <p class="text-[9px] text-blue-300/40 font-bold tracking-widest">ACCOUNT DETAILS</p>
+            <div class="flex justify-between items-center py-2 border-b" style="border-color:rgba(59,130,246,.08);">
+              <span class="text-xs text-blue-300/40">Account Name</span><span class="text-sm font-bold text-white/90" x-text="userName||'Olowu Adeyinka'"></span>
+            </div>
+            <div class="flex justify-between items-center py-2 border-b" style="border-color:rgba(59,130,246,.08);">
+              <span class="text-xs text-blue-300/40">Account ID</span><span class="text-sm font-bold mono" style="color:#38bdf8;">OLW-9902A</span>
+            </div>
+            <div class="flex justify-between items-center py-2 border-b" style="border-color:rgba(59,130,246,.08);">
+              <span class="text-xs text-blue-300/40">Routing</span><span class="text-sm font-bold mono text-white/80">2045 8819 02</span>
+            </div>
+            <div class="flex justify-between items-center py-2">
+              <span class="text-xs text-blue-300/40">Network</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full" style="background:rgba(29,78,216,.3);color:#38bdf8;">OLOWU NET</span>
+            </div>
+          </div>
+          <button @click="showToast('Account details copied!','success','📋')" class="btn w-full py-4 rounded-2xl" style="font-size:15px;">Copy Details</button>
+        </div>
+
+        <!-- Request tab -->
+        <div x-show="recvTab==='request'" class="fade-in space-y-4">
+          <div>
+            <div class="field" :class="reqErr.amount?'err':''"><label>Request Amount (USD)</label><input type="number" x-model="reqAmt" @input="reqErr.amount=''" placeholder="0.00"></div>
+            <p class="err-msg" x-show="reqErr.amount" x-text="'⚠ '+reqErr.amount"></p>
+          </div>
+          <div><div class="field" :class="reqErr.desc?'err':''"><label>Description</label><input type="text" x-model="reqDesc" @input="reqErr.desc=''" placeholder="e.g. Invoice #1042"></div>
+          <p class="err-msg" x-show="reqErr.desc" x-text="'⚠ '+reqErr.desc"></p></div>
+          <div class="field">
+            <label>From (Contact)</label>
+            <select x-model="reqFrom">
+              <option value="">Select contact…</option>
+              <template x-for="c in contacts" :key="c.name"><option :value="c.name" x-text="c.name"></option></template>
+            </select>
+          </div>
+          <button @click="sendPaymentRequest()" class="btn w-full py-4 rounded-2xl" style="font-size:15px;">Send Payment Request →</button>
+        </div>
+      </div>
+
+      <!-- ── BILLS ── -->
+      <div x-show="page==='bills'" class="absolute inset-0 scroll-area pin pb-24 px-5 pt-5">
+        <button @click="page='dashboard';selectedBill='';bAmt=''" class="w-9 h-9 glass rounded-full flex items-center justify-center text-blue-300 mb-5 text-sm active:scale-95">←</button>
+        <div class="inline-block px-3 py-1 glass rounded-full text-[9px] font-bold text-blue-300/60 tracking-widest mb-3">UTILITY PAYMENTS</div>
+        <h2 class="text-[1.8rem] font-black text-grad mb-1">Pay Bills</h2>
+        <p class="text-blue-200/40 text-sm mb-5">Instant settlement for all utilities</p>
+
+        <p class="text-[9px] text-blue-300/40 font-bold tracking-widest mb-3 px-1">SELECT CATEGORY</p>
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          <template x-for="b in billCats" :key="b.label">
+            <div class="bcat" :class="selectedBill===b.label?'sel':''" @click="selectedBill=b.label;billProvider='';billAcct='';bAmt='';billErr={}">
+              <span x-text="b.icon"></span><span x-text="b.label"></span>
+            </div>
+          </template>
+        </div>
+
+        <div x-show="selectedBill" class="space-y-4 fade-in">
+          <div>
+            <div class="field" :class="billErr.provider?'err':''">
+              <label>Provider</label>
+              <select x-model="billProvider" @change="billErr.provider=''">
+                <option value="">Select provider…</option>
+                <template x-for="p in (billProviders[selectedBill]||[])" :key="p"><option :value="p" x-text="p"></option></template>
+              </select>
+            </div>
+            <p class="err-msg" x-show="billErr.provider" x-text="'⚠ '+billErr.provider"></p>
+          </div>
+          <div>
+            <div class="field" :class="billErr.acct?'err':''"><label>Account / Meter Number</label><input type="text" x-model="billAcct" @input="billErr.acct=''" placeholder="Enter account number"></div>
+            <p class="err-msg" x-show="billErr.acct" x-text="'⚠ '+billErr.acct"></p>
+          </div>
+          <div class="glass rounded-2xl p-5 border-blue-500/10">
+            <p class="text-[9px] text-blue-300/40 font-bold tracking-widest text-center mb-2">AMOUNT (USD)</p>
+            <div class="amt-disp" :class="bAmt?'':'cursor-b'"><span x-text="bAmt?'$'+bAmt:'$0'"></span></div>
+            <div class="flex gap-2 justify-center mt-3">
+              <template x-for="q in ['10','25','50','100']" :key="q">
+                <button @click="bAmt=q" class="px-3 py-1.5 glass rounded-xl text-[10px] font-bold text-blue-300 border-blue-500/15 active:scale-95" :class="bAmt===q?'border-blue-400/50 text-sky-300':''" x-text="'$'+q"></button>
+              </template>
+            </div>
+          </div>
+          <p class="err-msg" x-show="billErr.amount" x-text="'⚠ '+billErr.amount"></p>
+          <div class="grid grid-cols-3 gap-2.5">
+            <template x-for="k in ['1','2','3','4','5','6','7','8','9','.','0','⌫']" :key="k">
+              <div class="key" @click="tapKey(k,'bAmt')"><span x-text="k"></span></div>
+            </template>
+          </div>
+          <button @click="confirmBill()" class="btn w-full py-4 rounded-2xl" style="font-size:15px;">
+            Pay <span x-text="selectedBill"></span> Bill →
+          </button>
+        </div>
+      </div>
+
+      <!-- ── TOP UP ── -->
+      <div x-show="page==='topup'" class="absolute inset-0 scroll-area pin pb-24 px-5 pt-5">
+        <button @click="page='dashboard';topupMethod='';tAmt=''" class="w-9 h-9 glass rounded-full flex items-center justify-center text-blue-300 mb-5 text-sm active:scale-95">←</button>
+        <div class="inline-block px-3 py-1 glass rounded-full text-[9px] font-bold text-blue-300/60 tracking-widest mb-3">FUND ACCOUNT</div>
+        <h2 class="text-[1.8rem] font-black text-grad mb-1">Top Up</h2>
+        <p class="text-blue-200/40 text-sm mb-5">Add funds to your executive portfolio</p>
+
+        <p class="text-[9px] text-blue-300/40 font-bold tracking-widest mb-3 px-1">FUNDING METHOD</p>
+        <div class="space-y-3 mb-5">
+          <template x-for="m in topupMethods" :key="m.id">
+            <div class="tm" :class="topupMethod===m.id?'sel':''" @click="topupMethod=m.id;topupErr={}">
+              <div class="w-11 h-11 rounded-xl flex items-center justify-center text-xl flex-shrink-0" :style="`background:${m.bg}`"><span x-text="m.icon"></span></div>
+              <div class="flex-1"><p class="text-sm font-bold text-white/90" x-text="m.name"></p><p class="text-[10px] text-blue-300/30" x-text="m.sub"></p></div>
+              <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all" :class="topupMethod===m.id?'border-blue-400':'border-blue-800/50'">
+                <div class="w-2.5 h-2.5 rounded-full bg-grad" x-show="topupMethod===m.id"></div>
+              </div>
+            </div>
+          </template>
+        </div>
+
+        <div x-show="topupMethod" class="space-y-4 fade-in">
+          <!-- Bank -->
+          <div x-show="topupMethod==='bank'" class="space-y-3">
+            <div>
+              <div class="field" :class="topupErr.bank?'err':''"><label>Bank Name</label><input type="text" x-model="topupBank" @input="topupErr.bank=''" placeholder="e.g. First Bank of Nigeria"></div>
+              <p class="err-msg" x-show="topupErr.bank" x-text="'⚠ '+topupErr.bank"></p>
+            </div>
+            <div>
+              <div class="field" :class="topupErr.acctno?'err':''"><label>Account Number</label><input type="text" x-model="topupAcctNo" @input="topupErr.acctno=''" placeholder="0123456789" maxlength="10"></div>
+              <p class="err-msg" x-show="topupErr.acctno" x-text="'⚠ '+topupErr.acctno"></p>
+            </div>
+          </div>
+          <!-- Card -->
+          <div x-show="topupMethod==='card'" class="space-y-3">
+            <div>
+              <div class="field" :class="topupErr.cardno?'err':''"><label>Card Number</label><input type="text" x-model="topupCardNo" @input="topupErr.cardno=''" placeholder="1234 5678 9012 3456" maxlength="19"></div>
+              <p class="err-msg" x-show="topupErr.cardno" x-text="'⚠ '+topupErr.cardno"></p>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="field" :class="topupErr.expiry?'err':''"><label>Expiry</label><input type="text" x-model="topupExpiry" @input="topupErr.expiry=''" placeholder="MM/YY" maxlength="5"></div>
+              <div class="field" :class="topupErr.cvv?'err':''"><label>CVV</label><input type="password" x-model="topupCvv" @input="topupErr.cvv=''" placeholder="•••" maxlength="3"></div>
+            </div>
+            <p class="err-msg" x-show="topupErr.expiry||topupErr.cvv" x-text="'⚠ '+(topupErr.expiry||topupErr.cvv)"></p>
+          </div>
+          <!-- Crypto -->
+          <div x-show="topupMethod==='crypto'" class="glass p-4 rounded-2xl border-blue-500/10">
+            <p class="text-[9px] text-blue-300/40 font-bold tracking-widest mb-2">YOUR DEPOSIT ADDRESS</p>
+            <p class="text-sm mono text-blue-200/70 break-all leading-relaxed">0x4A8f3b21E9dC0194F7a2B34...9f82</p>
+            <button @click="showToast('Address copied!','info','📋')" class="mt-3 text-xs font-bold text-blue-400">Copy Address</button>
+          </div>
+
+          <!-- Amount -->
+          <div class="glass rounded-2xl p-5 border-blue-500/10">
+            <p class="text-[9px] text-blue-300/40 font-bold tracking-widest text-center mb-2">AMOUNT (USD)</p>
+            <div class="amt-disp" :class="tAmt?'':'cursor-b'"><span x-text="tAmt?'$'+tAmt:'$0'"></span></div>
+            <div class="flex gap-2 justify-center mt-3">
+              <template x-for="q in ['100','250','500','1000']" :key="q">
+                <button @click="tAmt=q" class="px-3 py-1.5 glass rounded-xl text-[10px] font-bold text-blue-300 border-blue-500/15 active:scale-95" :class="tAmt===q?'border-blue-400/50 text-sky-300':''" x-text="'$'+q"></button>
+              </template>
+            </div>
+          </div>
+          <p class="err-msg" x-show="topupErr.amount" x-text="'⚠ '+topupErr.amount"></p>
+          <div class="grid grid-cols-3 gap-2.5">
+            <template x-for="k in ['1','2','3','4','5','6','7','8','9','.','0','⌫']" :key="k">
+              <div class="key" @click="tapKey(k,'tAmt')"><span x-text="k"></span></div>
+            </template>
+          </div>
+          <button @click="confirmTopup()" class="btn w-full py-4 rounded-2xl" style="font-size:15px;">
+            Add $<span x-text="tAmt||'0'"></span> to Portfolio →
+          </button>
+        </div>
+      </div>
+
+      <!-- ── ANALYTICS ── -->
+      <div x-show="page==='analytics'" class="absolute inset-0 scroll-area pin pb-24 px-5 pt-5">
+        <div class="mb-6">
+          <div class="inline-block px-3 py-1 glass rounded-full text-[9px] font-bold text-blue-300/60 tracking-widest mb-3">LIVE METRICS</div>
+          <h2 class="text-[1.8rem] font-black text-grad">Asset Intelligence</h2>
+          <p class="text-xs text-blue-300/30 mt-1">Capital execution trends & vectors</p>
+        </div>
+        <div class="glass p-5 rounded-3xl mb-5 border-blue-500/10">
+          <div class="flex justify-between items-start mb-5">
+            <div>
+              <span class="text-[10px] text-blue-300/40 font-bold tracking-wider block">PORTFOLIO GROWTH</span>
+              <h3 class="text-2xl font-black mono mt-1" style="color:#38bdf8;">+18.42%</h3>
+              <span class="text-[10px] text-emerald-400/70">▲ Above market avg</span>
+            </div>
+            <div class="flex gap-1.5">
+              <span class="text-[9px] font-bold px-2.5 py-1 glass rounded-full" style="color:#38bdf8;">7D</span>
+              <span class="text-[9px] font-bold px-2.5 py-1 text-blue-300/30">1M</span>
+              <span class="text-[9px] font-bold px-2.5 py-1 text-blue-300/30">1Y</span>
+            </div>
+          </div>
+          <div style="height:90px;">
+            <svg class="w-full h-full" viewBox="0 0 300 80" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="cg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.3"/><stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/></linearGradient>
+                <linearGradient id="cg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
+              </defs>
+              <path d="M0 70 C30 65,60 55,90 50 S150 35,180 25 S240 15,300 8 L300 80 L0 80Z" fill="url(#cg1)"/>
+              <path d="M0 70 C30 65,60 55,90 50 S150 35,180 25 S240 15,300 8" fill="none" stroke="url(#cg2)" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="90" cy="50" r="3" fill="#0ea5e9" opacity=".8"/><circle cx="180" cy="25" r="3" fill="#0ea5e9" opacity=".8"/>
+              <circle cx="300" cy="8" r="3.5" fill="#38bdf8"/><circle cx="300" cy="8" r="7" fill="#38bdf8" opacity=".2"/>
+            </svg>
+          </div>
+          <div class="flex justify-between text-[9px] text-blue-300/30 font-bold tracking-widest mono mt-3 px-1">
+            <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
+          </div>
+        </div>
+        <h4 class="font-black text-sm text-white/70 px-1 mb-3" style="font-family:'Syne',sans-serif;">Structural Allocation</h4>
+        <div class="space-y-3">
+          <template x-for="a in assets" :key="a.name">
+            <div class="tx-row p-4 rounded-2xl flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-3 h-3 rounded-full flex-shrink-0" :style="`background:${a.color};box-shadow:0 0 8px ${a.color};`"></div>
+                <div><p class="text-sm font-bold text-white/90" x-text="a.name"></p><p class="text-[10px] text-blue-300/30" x-text="a.sub"></p></div>
+              </div>
+              <div class="text-right">
+                <span class="text-sm font-black mono" style="color:#bae6fd;" x-text="a.pct"></span>
+                <div class="w-16 h-1 rounded-full mt-1.5 overflow-hidden" style="background:rgba(29,78,216,.2);">
+                  <div class="h-full rounded-full" :style="`width:${a.pct};background:${a.color};`"></div>
+                </div>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+
+      <!-- ── TRANSACTION HISTORY ── -->
+      <div x-show="page==='history'" class="absolute inset-0 scroll-area pin pb-24 px-5 pt-5">
+        <button @click="page='dashboard'" class="w-9 h-9 glass rounded-full flex items-center justify-center text-blue-300 mb-5 text-sm active:scale-95">←</button>
+        <div class="inline-block px-3 py-1 glass rounded-full text-[9px] font-bold text-blue-300/60 tracking-widest mb-3">LEDGER</div>
+        <h2 class="text-[1.8rem] font-black text-grad mb-1">All Transactions</h2>
+        <p class="text-blue-200/40 text-sm mb-5">Complete vault activity manifest</p>
+
+        <!-- Filter tabs -->
+        <div class="flex gap-2 mb-5" style="overflow-x:auto;-ms-overflow-style:none;scrollbar-width:none;padding-bottom:2px;">
+          <template x-for="f in ['All','Send','Receive','Bills','Top Up']" :key="f">
+            <button class="hist-filter flex-shrink-0" :class="histFilter===f?'on':'off'" @click="histFilter=f" x-text="f"></button>
+          </template>
+        </div>
+
+        <!-- Stats row -->
+        <div class="grid grid-cols-3 gap-3 mb-5">
+          <div class="glass p-3 rounded-2xl border-blue-500/10 text-center">
+            <p class="text-base font-black mono" style="color:#38bdf8;" x-text="filteredHistory.length"></p>
+            <p class="text-[9px] text-blue-300/40 font-bold tracking-wider mt-0.5">TOTAL</p>
+          </div>
+          <div class="glass p-3 rounded-2xl border-blue-500/10 text-center">
+            <p class="text-sm font-black mono" style="color:#34d399;" x-text="'+$'+filteredHistory.filter(t=>t.pos).reduce((s,t)=>s+parseFloat(t.raw),0).toLocaleString()"></p>
+            <p class="text-[9px] text-blue-300/40 font-bold tracking-wider mt-0.5">INCOME</p>
+          </div>
+          <div class="glass p-3 rounded-2xl border-blue-500/10 text-center">
+            <p class="text-sm font-black mono" style="color:#f87171;" x-text="'$'+filteredHistory.filter(t=>!t.pos).reduce((s,t)=>s+parseFloat(t.raw),0).toLocaleString()"></p>
+            <p class="text-[9px] text-blue-300/40 font-bold tracking-wider mt-0.5">SPENT</p>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <template x-for="t in filteredHistory" :key="t.id">
+            <div class="tx-row p-4 rounded-2xl flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl flex items-center justify-center text-lg border border-blue-900/50 flex-shrink-0" :style="`background:${t.bg}`"><span x-text="t.emoji"></span></div>
+                <div>
+                  <p class="font-bold text-sm text-white/90" x-text="t.label"></p>
+                  <div class="flex items-center gap-2 mt-0.5">
+                    <p class="text-[10px] text-blue-300/30" x-text="t.time"></p>
+                    <span class="text-[8px] font-bold px-1.5 py-0.5 rounded-full" :style="`background:${t.pos?'rgba(52,211,153,.1)':'rgba(248,113,113,.1)'};color:${t.pos?'#34d399':'#f87171'}`" x-text="t.cat"></span>
+                  </div>
+                </div>
+              </div>
+              <p class="font-bold text-sm mono flex-shrink-0 ml-2" :style="`color:${t.pos?'#34d399':'#f87171'}`" x-text="t.amount"></p>
+            </div>
+          </template>
+          <p class="text-center text-blue-300/30 text-sm py-4" x-show="filteredHistory.length===0">No transactions in this category</p>
+        </div>
+      </div>
+
+      <!-- ── CARDS ── -->
+      <div x-show="page==='cards'" class="absolute inset-0 scroll-area pin pb-24 px-5 pt-5">
+        <div class="mb-5 flex justify-between items-center">
+          <div>
+            <div class="inline-block px-3 py-1 glass rounded-full text-[9px] font-bold text-blue-300/60 tracking-widest mb-3">CARD CONTROL</div>
+            <h2 class="text-[1.8rem] font-black text-grad">Credentials</h2>
+            <p class="text-xs text-blue-300/30 mt-1">Cryptographic proxy management</p>
+          </div>
+          <button @click="showToast('New card request submitted!','info','💳')" class="px-4 py-2 glass rounded-xl text-xs font-bold text-blue-400 active:scale-95 border-blue-500/20">+ Mint</button>
+        </div>
+        <div class="card-holo w-full h-48 relative p-6 flex flex-col justify-between shim mb-6" style="border-radius:24px;">
+          <div class="absolute inset-0 rounded-[24px] overflow-hidden pointer-events-none">
+            <div class="absolute -top-14 -right-14 w-44 h-44 rounded-full opacity-25" style="background:radial-gradient(#38bdf8,transparent);"></div>
+            <svg class="absolute inset-0 w-full h-full opacity-5" viewBox="0 0 400 200" preserveAspectRatio="none">
+              <line x1="0" y1="50" x2="400" y2="50" stroke="white" stroke-width=".5"/><line x1="0" y1="100" x2="400" y2="100" stroke="white" stroke-width=".5"/>
+              <line x1="0" y1="150" x2="400" y2="150" stroke="white" stroke-width=".5"/><line x1="100" y1="0" x2="100" y2="200" stroke="white" stroke-width=".5"/>
+              <line x1="200" y1="0" x2="200" y2="200" stroke="white" stroke-width=".5"/><line x1="300" y1="0" x2="300" y2="200" stroke="white" stroke-width=".5"/>
+            </svg>
+          </div>
+          <div class="relative z-10 flex justify-between items-start">
+            <div><span class="text-[8px] font-bold tracking-[3px] text-blue-200/30 block">EXECUTIVE BLACK</span><p class="text-sm font-black text-white/90" style="font-family:'Syne',sans-serif;">OLOWU CORPORATE</p></div>
+            <div class="px-3 py-1.5 glass rounded-xl text-xs font-black italic text-blue-200/50 border-blue-500/20">VISA</div>
+          </div>
+          <p class="relative z-10 text-xl tracking-[5px] font-bold mono text-white/90 text-center">4215 8802 9144 0023</p>
+          <div class="relative z-10 flex justify-between items-center">
+            <div class="flex gap-5">
+              <div><span class="text-[7px] text-blue-200/30 uppercase tracking-wider block">Valid Thru</span><span class="text-xs font-bold mono text-white/80">12/29</span></div>
+              <div><span class="text-[7px] text-blue-200/30 uppercase tracking-wider block">CVV</span><span class="text-xs font-bold mono text-white/80">•••</span></div>
+            </div>
+            <div class="px-3 py-1.5 glass rounded-full text-[8px] font-black border-blue-400/20 tracking-wider" style="color:#38bdf8;">◉ PROXY ACTIVE</div>
+          </div>
+        </div>
+        <h4 class="font-black text-sm text-white/70 px-1 mb-3" style="font-family:'Syne',sans-serif;">Hardware Profiles</h4>
+        <div class="space-y-3">
+          <template x-for="ctrl in cardControls" :key="ctrl.label">
+            <div class="glass p-4 rounded-2xl flex justify-between items-center border-blue-500/10">
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg" style="background:rgba(14,165,233,.15);" x-text="ctrl.icon"></div>
+                <div><p class="text-sm font-bold text-white/90" x-text="ctrl.label"></p><p class="text-xs text-blue-300/30" x-text="ctrl.sub"></p></div>
+              </div>
+              <div class="w-12 h-6 rounded-full p-0.5 flex items-center cursor-pointer border transition-all duration-300"
+                   :class="ctrl.on?'justify-end tog-on':'justify-start tog-off'" @click="ctrl.on=!ctrl.on">
+                <div class="w-5 h-5 rounded-full shadow-md transition-all" :style="ctrl.on?'background:#fff;box-shadow:0 0 8px rgba(56,189,248,.5);':'background:#1e3a8a;'"></div>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+
+      <!-- ── PROFILE ── -->
+      <div x-show="page==='profile'" class="absolute inset-0 scroll-area pin pb-24 px-5 pt-5">
+        <div class="flex flex-col items-center text-center mt-2 mb-7">
+          <div class="relative mb-4">
+            <div class="w-24 h-24 rounded-full overflow-hidden p-1 border-2" style="border-color:rgba(59,130,246,.35);box-shadow:0 0 30px rgba(56,189,248,.2);">
+              <img src="https://i.pravatar.cc/200?img=33" alt="Profile" class="w-full h-full rounded-full object-cover">
+            </div>
+            <div class="absolute bottom-0 right-0 w-7 h-7 rounded-full flex items-center justify-center border-2 border-black bg-grad text-xs font-bold" style="box-shadow:0 0 10px rgba(14,165,233,.5);">✓</div>
+          </div>
+          <h2 class="text-2xl font-black text-white/90" style="font-family:'Syne',sans-serif;" x-text="userName||'Olowu Adeyinka'"></h2>
+          <p class="text-xs font-semibold mt-1" style="color:#38bdf8;">Verified Executive · #OLW-9902A</p>
+          <div class="grid grid-cols-3 gap-3 mt-5 w-full">
+            <div class="glass p-3 rounded-2xl border-blue-500/10"><p class="text-lg font-black mono" style="color:#38bdf8;" x-text="history.length"></p><p class="text-[9px] text-blue-300/40 font-bold tracking-wider">TXN</p></div>
+            <div class="glass p-3 rounded-2xl border-blue-500/10"><p class="text-lg font-black mono" style="color:#38bdf8;">3</p><p class="text-[9px] text-blue-300/40 font-bold tracking-wider">CARDS</p></div>
+            <div class="glass p-3 rounded-2xl border-blue-500/10"><p class="text-lg font-black mono" style="color:#38bdf8;">AAA</p><p class="text-[9px] text-blue-300/40 font-bold tracking-wider">RATING</p></div>
+          </div>
+        </div>
+        <div class="space-y-2.5">
+          <div class="tx-row p-4 rounded-2xl flex justify-between items-center cursor-pointer" @click="page='history'">
+            <div class="flex items-center gap-4"><div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:rgba(56,189,248,.15);">📋</div><span class="text-sm font-bold text-white/90">Transaction History</span></div>
+            <span class="text-blue-400/40 text-sm">→</span>
+          </div>
+          <div class="tx-row p-4 rounded-2xl flex justify-between items-center cursor-pointer" @click="showToast('Security settings opened','info','🛡️')">
+            <div class="flex items-center gap-4"><div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:rgba(14,165,233,.15);">🛡️</div><span class="text-sm font-bold text-white/90">Security Matrix</span></div>
+            <span class="text-blue-400/40 text-sm">→</span>
+          </div>
+          <div class="tx-row p-4 rounded-2xl flex justify-between items-center cursor-pointer" @click="showToast('2 API nodes active','info','📈')">
+            <div class="flex items-center gap-4"><div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:rgba(14,165,233,.15);">📈</div><span class="text-sm font-bold text-white/90">Merchant API Nodes</span></div>
+            <span class="text-xs font-bold mono" style="color:#38bdf8;">2 Active</span>
+          </div>
+          <div class="tx-row p-4 rounded-2xl flex justify-between items-center cursor-pointer" @click="showToast('Loyalty tier: Platinum ✨','success','💎')">
+            <div class="flex items-center gap-4"><div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:rgba(14,165,233,.15);">💎</div><span class="text-sm font-bold text-white/90">Loyalty Benefits</span></div>
+            <span class="text-blue-400/40 text-sm">→</span>
+          </div>
+          <div class="tx-row p-4 rounded-2xl flex justify-between items-center cursor-pointer mt-5" style="background:rgba(239,68,68,.04);border-color:rgba(239,68,68,.1);" @click="doLogout()">
+            <div class="flex items-center gap-4"><div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:rgba(239,68,68,.1);">📤</div><span class="text-sm font-bold text-red-400">Sign Out</span></div>
+            <span class="text-[9px] text-red-400/40 font-bold tracking-widest uppercase">EXIT</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end page area -->
+
+    <!-- Bottom Nav -->
+    <nav class="flex-shrink-0 h-20 glass-dark border-t border-blue-900/35 flex items-center justify-around px-2 z-40"
+         style="box-shadow:0 -4px 30px rgba(0,0,0,.4);">
+      <button @click="page='dashboard'" class="flex flex-col items-center gap-0.5 p-3 rounded-xl transition-all" :class="page==='dashboard'?'text-sky-400':'text-blue-700'">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m0 0l-2 2m2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        <div class="ndot" x-show="page==='dashboard'"></div>
+      </button>
+      <button @click="page='analytics'" class="flex flex-col items-center gap-0.5 p-3 rounded-xl transition-all" :class="page==='analytics'?'text-sky-400':'text-blue-700'">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        <div class="ndot" x-show="page==='analytics'"></div>
+      </button>
+      <div class="relative -top-4">
+        <button @click="page='send'" class="w-14 h-14 bg-grad rounded-full flex items-center justify-center text-white text-2xl font-light active:scale-95 transition-all border-4 border-[#07101f]"
+                style="box-shadow:0 0 25px rgba(14,165,233,.5),0 8px 20px rgba(0,0,0,.4);">+</button>
+      </div>
+      <button @click="page='cards'" class="flex flex-col items-center gap-0.5 p-3 rounded-xl transition-all" :class="page==='cards'?'text-sky-400':'text-blue-700'">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+        <div class="ndot" x-show="page==='cards'"></div>
+      </button>
+      <button @click="page='profile'" class="flex flex-col items-center gap-0.5 p-3 rounded-xl transition-all" :class="page==='profile'?'text-sky-400':'text-blue-700'">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+        <div class="ndot" x-show="page==='profile'"></div>
+      </button>
+    </nav>
+
+  </div><!-- end app shell -->
+
+</div><!-- end app-root -->
+
+<script>
+document.addEventListener('alpine:init', () => {
+  Alpine.data('app', () => ({
+    page: 'splash',
+    userName: '',
+    balance: 25415.25,
+    showPass: false,
+
+    /* ── Auth forms ── */
+    loginData:  { email:'', pass:'' },
+    loginErrs:  { email:'', pass:'' },
+    signupData: { name:'', email:'', pass:'', confirm:'', terms:false },
+    signupErrs: { name:'', email:'', pass:'', confirm:'', terms:'' },
+
+    /* ── Send ── */
+    sendStep:0, sAmt:'', sendTo:'', sendNote:'', sendErr:'',
+
+    /* ── Receive ── */
+    recvTab:'qr', reqAmt:'', reqDesc:'', reqFrom:'', reqErr:{},
+
+    /* ── Bills ── */
+    selectedBill:'', billProvider:'', billAcct:'', bAmt:'', billErr:{},
+
+    /* ── Top Up ── */
+    topupMethod:'', topupBank:'', topupAcctNo:'', topupCardNo:'', topupExpiry:'', topupCvv:'', tAmt:'', topupErr:{},
+
+    /* ── History ── */
+    histFilter:'All',
+
+    /* ── Toast ── */
+    toast:{ show:false, msg:'', type:'success', icon:'✅' },
+
+    /* ── Static data ── */
+    quickActions:[
+      { label:'Send',    pg:'send',    color:'#38bdf8', icon:'M12 19l9 2-9-18-9 18 9-2zm0 0v-8' },
+      { label:'Receive', pg:'receive', color:'#60a5fa', icon:'M19 14l-7 7m0 0l-7-7m7 7V3' },
+      { label:'Bills',   pg:'bills',   color:'#34d399', icon:'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2' },
+      { label:'Top Up',  pg:'topup',   color:'#a78bfa', icon:'M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z' }
+    ],
+
+    history:[
+      { id:1,  emoji:'☕', label:'Luxury Artisan Coffee',   time:'Today, 09:20 AM',      amount:'-$12.00',     raw:'12',     pos:false, bg:'rgba(251,146,60,.12)',  cat:'Bills' },
+      { id:2,  emoji:'🏦', label:'Premium Yield Dividend',  time:'Yesterday, 04:45 PM',  amount:'+$2,500.00',  raw:'2500',   pos:true,  bg:'rgba(52,211,153,.12)',  cat:'Receive' },
+      { id:3,  emoji:'🛍️', label:'E-Commerce Settlement',   time:'Mon, 11:00 AM',         amount:'+$840.00',    raw:'840',    pos:true,  bg:'rgba(56,189,248,.12)',  cat:'Receive' },
+      { id:4,  emoji:'⚡', label:'DeFi Gas Fee',             time:'Sun, 06:15 PM',         amount:'-$3.40',      raw:'3.4',    pos:false, bg:'rgba(167,139,250,.12)', cat:'Send' },
+      { id:5,  emoji:'📱', label:'MTN Airtime',              time:'Sat, 02:10 PM',         amount:'-$5.00',      raw:'5',      pos:false, bg:'rgba(16,185,129,.12)',  cat:'Bills' },
+      { id:6,  emoji:'💸', label:'Transfer to Tunde',        time:'Fri, 08:45 AM',         amount:'-$200.00',    raw:'200',    pos:false, bg:'rgba(56,189,248,.12)',  cat:'Send' },
+      { id:7,  emoji:'🏧', label:'Bank Top Up',              time:'Thu, 03:30 PM',         amount:'+$1,000.00',  raw:'1000',   pos:true,  bg:'rgba(56,189,248,.12)',  cat:'Top Up' },
+      { id:8,  emoji:'⚡', label:'EKEDC Electricity',        time:'Wed, 10:00 AM',         amount:'-$45.00',     raw:'45',     pos:false, bg:'rgba(251,191,36,.12)',  cat:'Bills' },
+      { id:9,  emoji:'📺', label:'DSTV Subscription',        time:'Tue, 01:15 PM',         amount:'-$30.00',     raw:'30',     pos:false, bg:'rgba(167,139,250,.12)', cat:'Bills' },
+      { id:10, emoji:'💳', label:'Card Top Up',              time:'Mon, 09:00 AM',         amount:'+$500.00',    raw:'500',    pos:true,  bg:'rgba(56,189,248,.12)',  cat:'Top Up' }
+    ],
+
+    assets:[
+      { name:'E-Commerce Liquid',   sub:'Shopify Ecosystem',    color:'#38bdf8', pct:'64%' },
+      { name:'DeFi Yield Vaults',   sub:'Staked Nodes',         color:'#818cf8', pct:'26%' },
+      { name:'Commodity Contracts', sub:'Agricultural Options', color:'#34d399', pct:'10%' }
+    ],
+
+    contacts:[
+      { name:'Tunde',  handle:'@tunde_o',  init:'TO', bg:'rgba(56,189,248,.25)' },
+      { name:'Kemi',   handle:'@kemi_a',   init:'KA', bg:'rgba(167,139,250,.25)' },
+      { name:'Emeka',  handle:'@emeka_u',  init:'EU', bg:'rgba(52,211,153,.25)' },
+      { name:'Ngozi',  handle:'@ngozi_n',  init:'NN', bg:'rgba(251,146,60,.25)' },
+      { name:'Chidi',  handle:'@chidi_o',  init:'CO', bg:'rgba(129,140,248,.25)' }
+    ],
+
+    billCats:[
+      { icon:'⚡', label:'Electricity' },{ icon:'💧', label:'Water' },
+      { icon:'📱', label:'Airtime' },    { icon:'📺', label:'Cable TV' },
+      { icon:'🌐', label:'Internet' },   { icon:'🏠', label:'Rent' }
+    ],
+
+    billProviders:{
+      'Electricity':['EKEDC','IKEDC','AEDC','PHED','EEDC'],
+      'Water':['Lagos Water Corp','Abuja FCDA Water','Kano Water'],
+      'Airtime':['MTN','Airtel','Glo','9Mobile'],
+      'Cable TV':['DSTV','GOtv','Startimes'],
+      'Internet':['Spectranet','Smile','Swift','MTN Home'],
+      'Rent':['Remita','DirectPay','Manual Transfer']
+    },
+
+    topupMethods:[
+      { id:'bank',   icon:'🏦', name:'Bank Transfer',       sub:'Instant NIBSS/NEFT routing',  bg:'rgba(56,189,248,.15)' },
+      { id:'card',   icon:'💳', name:'Debit / Credit Card', sub:'Visa, Mastercard, Verve',      bg:'rgba(167,139,250,.15)' },
+      { id:'crypto', icon:'₿',  name:'Crypto Deposit',      sub:'BTC, ETH, USDT supported',    bg:'rgba(251,146,60,.15)' }
+    ],
+
+    cardControls:[
+      { icon:'❄️', label:'Freeze Proxy',         sub:'Isolate credential verification', on:true },
+      { icon:'🌍', label:'Borderless Settlement', sub:'International off-ramping',       on:false },
+      { icon:'📳', label:'Contactless NFC',       sub:'Hardware tap routing',             on:true },
+      { icon:'🔔', label:'Transaction Alerts',    sub:'Real-time push notifications',    on:true }
+    ],
+
+    /* ── Computed ── */
+    get filteredHistory() {
+      if(this.histFilter==='All') return this.history;
+      return this.history.filter(t => t.cat===this.histFilter);
+    },
+
+    /* ── Lifecycle ── */
+    init() { setTimeout(() => this.page='welcome', 2800); },
+
+    isApp() {
+      return ['dashboard','send','receive','bills','topup','analytics','history','cards','profile'].includes(this.page);
+    },
+
+    /* ── Auth ── */
+    doLogin() {
+      let ok=true;
+      if(!this.loginData.email){ this.loginErrs.email='Email address is required'; ok=false; }
+      else if(!/\S+@\S+\.\S+/.test(this.loginData.email)){ this.loginErrs.email='Enter a valid email address'; ok=false; }
+      if(!this.loginData.pass){ this.loginErrs.pass='Password is required'; ok=false; }
+      else if(this.loginData.pass.length<6){ this.loginErrs.pass='Password must be at least 6 characters'; ok=false; }
+      if(!ok) return;
+      this.userName = this.loginData.email.split('@')[0].replace(/[._]/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+      this.showToast('Welcome back! ✨','success','👋');
+      setTimeout(()=>this.page='dashboard',300);
+    },
+
+    doSignup() {
+      let ok=true;
+      if(!this.signupData.name.trim()){ this.signupErrs.name='Full name is required'; ok=false; }
+      else if(this.signupData.name.trim().length<3){ this.signupErrs.name='Name must be at least 3 characters'; ok=false; }
+      if(!this.signupData.email){ this.signupErrs.email='Email address is required'; ok=false; }
+      else if(!/\S+@\S+\.\S+/.test(this.signupData.email)){ this.signupErrs.email='Enter a valid email address'; ok=false; }
+      if(!this.signupData.pass){ this.signupErrs.pass='Password is required'; ok=false; }
+      else if(this.signupData.pass.length<8){ this.signupErrs.pass='Password must be at least 8 characters'; ok=false; }
+      if(!this.signupData.confirm){ this.signupErrs.confirm='Please confirm your password'; ok=false; }
+      else if(this.signupData.pass!==this.signupData.confirm){ this.signupErrs.confirm='Passwords do not match'; ok=false; }
+      if(!this.signupData.terms){ this.signupErrs.terms='You must agree to the terms to continue'; ok=false; }
+      if(!ok) return;
+      this.userName = this.signupData.name.trim();
+      this.showToast('Portfolio initialized! Welcome 🚀','success','🎉');
+      setTimeout(()=>this.page='dashboard',300);
+    },
+
+    doLogout() {
+      this.loginData={email:'',pass:''};
+      this.signupData={name:'',email:'',pass:'',confirm:'',terms:false};
+      this.loginErrs={email:'',pass:''};
+      this.signupErrs={name:'',email:'',pass:'',confirm:'',terms:''};
+      this.sendStep=0;this.sAmt='';this.sendTo='';this.sendNote='';
+      this.topupMethod='';this.tAmt='';this.selectedBill='';this.bAmt='';
+      this.page='welcome';
+    },
+
+    /* ── Keypad ── */
+    tapKey(k, field) {
+      if(k==='⌫'){ this[field]=this[field].slice(0,-1); return; }
+      if(k==='.' && this[field].includes('.')) return;
+      if(this[field]==='0' && k!=='.') { this[field]=k; return; }
+      if((this[field]||'').length>=10) return;
+      this[field]=(this[field]||'')+k;
+    },
+
+    /* ── Toast ── */
+    showToast(msg, type='success', icon='✅') {
+      this.toast={show:true,msg,type,icon};
+      setTimeout(()=>this.toast.show=false, 3000);
+    },
+
+    /* ── Send flow ── */
+    validateSendRecipient() {
+      if(!this.sendTo.trim()){ this.sendErr='Recipient is required — select a contact or type a username'; return; }
+      this.sendStep=2;
+    },
+
+    confirmSend() {
+      const amt=parseFloat(this.sAmt);
+      const tx={ id:Date.now(), emoji:'💸', label:`Transfer to ${this.sendTo}`, time:'Just now', amount:`-$${parseFloat(this.sAmt).toLocaleString()}`, raw:this.sAmt, pos:false, bg:'rgba(56,189,248,.12)', cat:'Send' };
+      this.history.unshift(tx);
+      this.balance=parseFloat((this.balance-amt).toFixed(2));
+      this.showToast(`$${this.sAmt} sent to ${this.sendTo} ✓`,'success','💸');
+      setTimeout(()=>{ this.page='dashboard'; this.sendStep=0; this.sAmt=''; this.sendTo=''; this.sendNote=''; },400);
+    },
+
+    /* ── Payment request ── */
+    sendPaymentRequest() {
+      let ok=true;
+      if(!this.reqAmt||parseFloat(this.reqAmt)<=0){ this.reqErr={...this.reqErr,amount:'Enter a valid amount'}; ok=false; }
+      if(!this.reqDesc.trim()){ this.reqErr={...this.reqErr,desc:'Description is required'}; ok=false; }
+      if(!ok) return;
+      this.showToast('Payment request sent! 📨','info','📨');
+      this.reqAmt=''; this.reqDesc=''; this.reqFrom='';
+    },
+
+    /* ── Bills ── */
+    confirmBill() {
+      let ok=true;
+      if(!this.billProvider){ this.billErr={...this.billErr,provider:'Select a provider'}; ok=false; }
+      if(!this.billAcct.trim()){ this.billErr={...this.billErr,acct:'Account/meter number is required'}; ok=false; }
+      if(!this.bAmt||parseFloat(this.bAmt)<=0){ this.billErr={...this.billErr,amount:'Enter a valid amount'}; ok=false; }
+      if(!ok) return;
+      const amt=parseFloat(this.bAmt);
+      const icon = this.billCats.find(b=>b.label===this.selectedBill)?.icon||'📋';
+      const tx={ id:Date.now(), emoji:icon, label:`${this.billProvider} (${this.selectedBill})`, time:'Just now', amount:`-$${amt.toLocaleString()}`, raw:String(amt), pos:false, bg:'rgba(52,211,153,.12)', cat:'Bills' };
+      this.history.unshift(tx);
+      this.balance=parseFloat((this.balance-amt).toFixed(2));
+      this.showToast(`${this.selectedBill} bill paid! ✓`,'success','✅');
+      setTimeout(()=>{ this.page='dashboard'; this.selectedBill=''; this.bAmt=''; this.billAcct=''; this.billProvider=''; },400);
+    },
+
+    /* ── Top Up ── */
+    confirmTopup() {
+      let ok=true;
+      if(this.topupMethod==='bank'){
+        if(!this.topupBank.trim()){ this.topupErr={...this.topupErr,bank:'Bank name is required'}; ok=false; }
+        if(!this.topupAcctNo.trim()){ this.topupErr={...this.topupErr,acctno:'Account number is required'}; ok=false; }
+      }
+      if(this.topupMethod==='card'){
+        if(!this.topupCardNo.trim()||this.topupCardNo.replace(/\s/g,'').length<12){ this.topupErr={...this.topupErr,cardno:'Valid card number is required'}; ok=false; }
+        if(!this.topupExpiry.trim()){ this.topupErr={...this.topupErr,expiry:'Expiry date is required'}; ok=false; }
+        if(!this.topupCvv.trim()||this.topupCvv.length<3){ this.topupErr={...this.topupErr,cvv:'CVV is required'}; ok=false; }
+      }
+      if(!this.tAmt||parseFloat(this.tAmt)<=0){ this.topupErr={...this.topupErr,amount:'Enter a valid top up amount'}; ok=false; }
+      if(!ok) return;
+      const amt=parseFloat(this.tAmt);
+      const tx={ id:Date.now(), emoji:'🏧', label:`${this.topupMethod==='bank'?'Bank':this.topupMethod==='card'?'Card':'Crypto'} Top Up`, time:'Just now', amount:`+$${amt.toLocaleString()}`, raw:String(amt), pos:true, bg:'rgba(56,189,248,.12)', cat:'Top Up' };
+      this.history.unshift(tx);
+      this.balance=parseFloat((this.balance+amt).toFixed(2));
+      this.showToast(`$${this.tAmt} added to portfolio! 🎉`,'success','💰');
+      setTimeout(()=>{ this.page='dashboard'; this.topupMethod=''; this.tAmt=''; this.topupBank=''; this.topupAcctNo=''; this.topupCardNo=''; this.topupExpiry=''; this.topupCvv=''; },400);
+    }
+  }));
+});
+</script>
+</body>
+</html>
